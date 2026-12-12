@@ -1,0 +1,13 @@
+{
+  "name": "your-map-name",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "dist" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "your-map-name",
+      "database_id": "replace-with-your-database-id"
+    }
+  ]
+}

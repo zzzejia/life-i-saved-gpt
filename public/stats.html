@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Map totals · The Life I Saved</title>
+    <style>
+      body {
+        background: #cdf3e7;
+        color: #103f48;
+        font: 18px/1.55 system-ui;
+        max-width: 430px;
+        margin: 7vh auto;
+        padding: 0 24px;
+      }
+      h1 {
+        font: bold 40px Georgia;
+        letter-spacing: -0.04em;
+      }
+      p {
+        display: flex;
+        justify-content: space-between;
+        padding: 8px 0;
+        border-bottom: 1px solid #80bfb5;
+      }
+      button {
+        color: white;
+        background: #103f48;
+        padding: 13px 18px;
+        border: 0;
+        border-radius: 12px;
+        font: inherit;
+        margin: 15px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <img width="46" alt="" src="/mark.svg" />
+    <h1>Map totals</h1>
+    All-time actions, including repeat visits and tests. Downloads and shares
+    include samples.
+    <div id="data" role="status"></div>
+    <button>Refresh</button>
+    <script src="/stats.js"></script>
+  </body>
+</html>

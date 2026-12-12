@@ -1,0 +1,500 @@
+/* An old coastal chart in clear daylight. Fraunces for the imprint, DM Sans for small place names. */
+@font-face {
+  font-family: Fraunces;
+  src: url("@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #103f48;
+  --paper: #fffcf0;
+  --deep: #073d46;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  font:
+    17px/1.4 "DM Sans",
+    sans-serif;
+  color: var(--ink);
+  background: #a5eddf;
+}
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+#ocean {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+header,
+nav,
+button,
+a,
+.row,
+.bar,
+.check {
+  display: flex;
+  align-items: center;
+}
+header {
+  padding: max(6px, env(safe-area-inset-top)) 5% 0;
+  justify-content: space-between;
+}
+nav {
+  gap: clamp(6px, 2.2vw, 32px);
+}
+nav button {
+  font-size: 15px;
+  padding: 0 6px;
+}
+button,
+a,
+select,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  cursor: pointer;
+  background: none;
+  justify-content: center;
+  gap: 9px;
+  min-height: 44px;
+  min-width: 44px;
+  border: none;
+  font-weight: 700;
+  transition:
+    background 0.14s,
+    color 0.14s,
+    transform 0.14s;
+  text-underline-offset: 4px;
+  touch-action: manipulation;
+}
+button:hover,
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+:focus-visible {
+  outline: 3px solid #8c331c;
+  outline-offset: 3px;
+}
+svg {
+  width: 21px;
+  height: 21px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+main {
+  margin: auto;
+  width: 100%;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  padding: 11px 0 max(16px, env(safe-area-inset-bottom));
+  gap: 6px;
+}
+h1,
+h2,
+h3 {
+  font-family: Fraunces, Georgia, serif;
+  line-height: 1;
+  letter-spacing: -0.033em;
+  font-weight: 810;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(36px, 11.95vw, 68px);
+}
+p {
+  margin: 12px 0;
+}
+#intro p {
+  margin: 10px auto 0;
+  max-width: 340px;
+  width: 94%;
+  font-size: clamp(16px, 4.4vw, 20px);
+  font-weight: 540;
+  text-wrap: balance;
+}
+#sea {
+  width: min(100%, max(338px, 52svh), 610px);
+  position: relative;
+  aspect-ratio: 400/416;
+}
+#art,
+#ships,
+#places {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+.isle {
+  position: absolute;
+  transform: translate(-50%, -77%);
+  height: 26%;
+  width: 39%;
+  border-radius: 47%;
+}
+.isle:focus-visible {
+  background: #ffffc52b;
+  box-shadow: 0 0 18px #fff8c151;
+}
+#actions {
+  width: min(86%, 368px);
+  display: grid;
+  justify-items: stretch;
+  gap: 5px;
+}
+.primary,
+.secondary {
+  font-size: 18px;
+  border-radius: 15px;
+  padding: 13px 14px;
+  min-height: 54px;
+  width: 100%;
+  text-decoration: none !important;
+}
+.primary {
+  background: var(--deep);
+  color: #fffdf0;
+  box-shadow:
+    0 4px 0 #022e32,
+    0 8px 18px #194a4e23;
+  margin-bottom: 4px;
+}
+.primary:hover {
+  background: #185860;
+}
+.secondary {
+  border: 1.5px solid #10404a65;
+  background: #fbffee4d;
+}
+.secondary:hover {
+  background: #fffcf0aa;
+}
+.note,
+small {
+  font-size: 14px;
+  font-weight: 540;
+}
+.note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+}
+.note svg {
+  width: 15px;
+  height: 15px;
+}
+#actions .note {
+  margin-top: 3px;
+}
+#actions .row > * {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.15;
+}
+.row {
+  gap: 8px;
+  justify-content: space-between;
+}
+dialog {
+  color: inherit;
+  border: none;
+  border-radius: 26px;
+  padding: 0;
+  background: var(--paper);
+  width: min(100%, 470px);
+  max-width: none;
+  max-height: 92dvh;
+  box-shadow: 0 14px 90px #002b3161;
+  margin: auto auto 0;
+  overscroll-behavior: contain;
+  border-radius: 26px 26px 0 0;
+}
+dialog::backdrop {
+  background: #073e4894;
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+#board {
+  padding: 0 22px max(24px, env(safe-area-inset-bottom));
+  overflow-wrap: anywhere;
+}
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  justify-content: space-between;
+  gap: 5px;
+  background: var(--paper);
+  padding: 20px 0 10px;
+}
+.bar button {
+  background: #e3eee5;
+  border-radius: 50%;
+}
+h2 {
+  font-size: 32px;
+}
+h3 {
+  font-size: 23px;
+  margin: 20px 0 8px;
+}
+dialog p {
+  margin: 6px 0 18px;
+}
+dialog a {
+  font-size: 16px;
+}
+dialog .primary,
+dialog .secondary {
+  margin-top: 12px;
+}
+ol {
+  padding-left: 24px;
+  margin: 5px 0 20px;
+}
+li {
+  padding: 5px 0 5px 6px;
+}
+li::marker {
+  font-weight: 800;
+}
+textarea,
+select {
+  font-size: 17px;
+  border: 1px solid #65847e;
+  background: white;
+  border-radius: 10px;
+  padding: 11px;
+  width: 100%;
+  min-height: 48px;
+  margin: 6px 0 16px;
+}
+label {
+  font-size: 16px;
+  font-weight: 650;
+}
+.check {
+  gap: 10px;
+  min-height: 44px;
+}
+input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--ink);
+}
+.item {
+  width: 100%;
+  padding: 12px 0;
+  border-bottom: 1px solid #b9d3c8;
+  justify-content: space-between;
+  text-align: left;
+}
+.item span {
+  flex: 1;
+}
+.item small {
+  display: block;
+  margin-top: 3px;
+}
+.item svg {
+  flex: none;
+}
+.error,
+.danger {
+  color: #a42c10;
+}
+.danger.primary {
+  background: #ae351c;
+  color: white;
+  box-shadow: 0 3px 0 #76240f;
+}
+#preview {
+  width: auto;
+  max-width: 100%;
+  max-height: 54dvh;
+  margin: 0 auto 12px;
+  display: block;
+  border-radius: 10px;
+}
+#status:not(:empty) {
+  position: fixed;
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 92vw;
+  background: var(--paper);
+  padding: 13px 18px;
+  border-radius: 12px;
+  box-shadow: 0 5px 22px #00334442;
+  font-weight: 650;
+  text-align: center;
+}
+#progress {
+  width: 100%;
+  accent-color: var(--ink);
+}
+#drop {
+  border-radius: 15px;
+  padding: 16px 12px;
+  background: #d6f3df;
+  text-align: center;
+  outline: 1px dashed #588878;
+  outline-offset: -5px;
+}
+body.drag #sea {
+  outline: 3px dashed var(--ink);
+  border-radius: 40px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button:active:not(.isle),
+  a:active {
+    transform: scale(0.96);
+  }
+  dialog[open] {
+    animation: rising 0.25s var(--ease);
+  }
+  #sea.appear {
+    animation: rise 0.5s var(--ease);
+  }
+  #sea.appear #ships {
+    animation: sail 3.4s ease-in-out;
+  }
+  @keyframes sail {
+    from {
+      translate: -4% 1%;
+    }
+    35% {
+      translate: -2.5% -0.5%;
+    }
+    70% {
+      translate: -1% 0.6%;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+  .isle:hover {
+    background: #fff8c530;
+    cursor: zoom-in;
+  }
+  @keyframes rising {
+    from {
+      opacity: 0.5;
+      translate: 0 35px;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0.1;
+      transform: scale(0.8) translateY(26px);
+    }
+  }
+}
+@media (min-width: 600px) {
+  dialog {
+    margin: auto;
+    border-radius: 25px;
+  }
+  #board {
+    padding-inline: 28px;
+  }
+}
+@media (min-width: 900px) and (min-aspect-ratio: 11/10) {
+  header {
+    padding: 22px 5vw 0;
+  }
+  nav button {
+    font-size: 17px;
+  }
+  main {
+    width: min(91vw, 1430px);
+    grid-template-columns: 42% 58%;
+    grid-template-rows: auto auto;
+    text-align: left;
+    gap: 0;
+    padding: 0 0 4vh;
+  }
+  #intro,
+  #actions {
+    justify-self: start;
+    margin-left: 6%;
+  }
+  #intro {
+    align-self: end;
+  }
+  h1 {
+    font-size: clamp(75px, 8.7vw, 145px);
+    line-height: 0.95;
+    word-spacing: 0.06em;
+    letter-spacing: -0.018em;
+    max-width: 6em;
+  }
+  #intro p {
+    margin: 28px 0 0;
+    max-width: 20em;
+    font-size: clamp(18px, 1.7vw, 26px);
+  }
+  #actions {
+    align-self: start;
+    margin-top: 33px;
+  }
+  #sea {
+    grid-area: 1/2/3/3;
+    width: min(100%, 83vh);
+    justify-self: center;
+  }
+}
+@media (max-height: 740px) and (max-width: 599px) {
+  #sea {
+    width: min(95vw, 47svh);
+  }
+  main {
+    gap: 1px;
+    padding-top: 5px;
+  }
+  #intro p {
+    margin-top: 5px;
+  }
+  #actions {
+    gap: 0;
+  }
+  header {
+    padding-top: 1px;
+  }
+  h1 {
+    font-size: 11.6vw;
+  }
+}
